@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartes de prix réutilisables</title>
+<style>
+body {
+  background-color: #f2f2f2;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.pricing {
+  width: 300px;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ccc;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 18px;
+  color: green;
+  margin-bottom: 15px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.features li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-top: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<script>
+function createPricingCard(title, price, features) {
+  const card = document.createElement("div");
+  card.className = "pricing";
+
+  card.innerHTML = `
+    <h2 class="title">${title}</h2>
+    <p class="price">${price}</p>
+    <ul class="features">
+      ${features.map(f => `<li>${f}</li>`).join("")}
+    </ul>
+    <button class="btn">Démarrer l'essai</button>
+  `;
+
+  card.querySelector(".btn").onclick = () => alert(`Essai pour "${title}" démarré !`);
+  
+  document.body.appendChild(card);
+}
+
+// Exemples d'utilisation
+createPricingCard("Forfait de base", "9,99 $/mois", ["1 Go de stockage", "Assistance de base", "Toutes les fonctionnalités principales"]);
+createPricingCard("Forfait Pro", "19,99 $/mois", ["10 Go de stockage", "Assistance prioritaire", "Fonctionnalités avancées"]);
+createPricingCard("Forfait Entreprise", "49,99 $/mois", ["Stockage illimité", "Support 24/7", "Outils premium"]);
+</script>
+
+</body>
+</html>
